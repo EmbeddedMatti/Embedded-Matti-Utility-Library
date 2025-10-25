@@ -1,6 +1,20 @@
 cmake_minimum_required(VERSION 3.14)  # Catch2 heeft 3.14+ nodig
 project(embedded_matti_utils_test)
 
+# Set default build type to Debug if not specified
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Debug CACHE STRING "Choose the type of build" FORCE)
+    set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS "Debug" "Release" "MinSizeRel" "RelWithDebInfo")
+endif()
+
+# Compiler-specific debug flags
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -g -O0 -Wall -Wextra")
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g -O0 -Wall -Wextra")
+endif()
+
+message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
+
 # Catch2 downloaden en includeren (FetchContent methode)
 include(FetchContent)
 FetchContent_Declare(
@@ -39,3 +53,7 @@ target_link_libraries(test_matti_utils
 
 # Include directories
 target_include_directories(test_matti_utils PRIVATE include)
+
+# Print debug info
+message(STATUS "C flags: ${CMAKE_C_FLAGS}")
+message(STATUS "C debug flags: ${CMAKE_C_FLAGS_DEBUG}")
