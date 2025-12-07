@@ -23,3 +23,30 @@ TEST_CASE("Math - Basic arithmetic functions", "[math][basic]") {
         REQUIRE(math_max(INT32_MIN, INT32_MAX) == INT32_MAX);
     }
 }
+
+TEST_CASE("Math - Mapping function", "[math][map]") {
+    SECTION("Basic tests") {
+        REQUIRE(math_map(5, 0, 10, 0, 100) == 50);
+        REQUIRE(math_map(5, 0, 10, 0, 1000) == 500);
+        REQUIRE(math_map(75, 0, 100, 0, 1000) == 750);
+    }
+
+    SECTION("Edgecases") {
+        REQUIRE(math_map(0, 0, 10, 0, 100) == 0);
+        REQUIRE(math_map(10, 0, 10, 0, 100) == 100);
+    }
+
+    SECTION("Outside of reach") {
+        REQUIRE(math_map(-5, 0, 10, 0, 100) == -50);
+        REQUIRE(math_map(15, 0, 10, 0, 100) == 150);
+    }
+
+    SECTION("Divide-by-zero"){
+        REQUIRE(math_map(5, 10, 10, 0, 100) == 0);
+    }
+    
+    SECTION("Negative ranges") {
+        REQUIRE(math_map(-5, -10, 0, 0, 100) == 50);
+        REQUIRE(math_map(-5, -10, 0, -100, 0) == -50);
+    }
+}
