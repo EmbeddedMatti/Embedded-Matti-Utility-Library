@@ -78,3 +78,46 @@ TEST_CASE("Math - Linear Interpolation (lerp)", "[math][lerp]") {
         REQUIRE(math_lerp(0, 2, 128) == 1);       // halfway
     }
 }
+
+TEST_CASE("Math - saturating operations", "[math][saturating]") {
+    SECTION("Basic tests") {
+        REQUIRE(math_saturating_add(50, 50) == 100);
+        REQUIRE(math_saturating_sub(50, 50) == 0);
+    }
+
+    SECTION("Edge cases") {
+        // Saturating addition
+        REQUIRE(math_saturating_add(INT32_MAX, 1) == INT32_MAX);
+        REQUIRE(math_saturating_add(INT32_MAX, 100) == INT32_MAX);
+        REQUIRE(math_saturating_add(INT32_MIN, -1) == INT32_MIN);
+        REQUIRE(math_saturating_add(INT32_MIN, -1000) == INT32_MIN);
+
+        // Saturating subtraction
+        REQUIRE(math_saturating_sub(INT32_MAX, -1) == INT32_MAX);
+        REQUIRE(math_saturating_sub(INT32_MAX, -100) == INT32_MAX);
+        REQUIRE(math_saturating_sub(INT32_MIN, 1) == INT32_MIN);
+        REQUIRE(math_saturating_sub(INT32_MIN, 1000) == INT32_MIN);
+
+        // Normal boundaries (no saturation)
+        REQUIRE(math_saturating_add(INT32_MAX - 1, 1) == INT32_MAX);
+        REQUIRE(math_saturating_sub(INT32_MIN + 1, 1) == INT32_MIN);
+
+        // Mixed signs (should not saturate)
+        REQUIRE(math_saturating_add(INT32_MAX, -1) == INT32_MAX - 1);
+        REQUIRE(math_saturating_add(INT32_MIN, 1) == INT32_MIN + 1);
+        REQUIRE(math_saturating_sub(INT32_MAX, 1) == INT32_MAX - 1);
+        REQUIRE(math_saturating_sub(INT32_MIN, -1) == INT32_MIN + 1);
+
+        // Zero inputs
+        REQUIRE(math_saturating_add(0, 0) == 0);
+        REQUIRE(math_saturating_add(0, 1234) == 1234);
+        REQUIRE(math_saturating_add(0, -1234) == -1234);
+        REQUIRE(math_saturating_sub(0, 0) == 0);
+        REQUIRE(math_saturating_sub(0, 1234) == -1234);
+        REQUIRE(math_saturating_sub(0, -1234) == 1234);
+
+        // Small numbers, no saturation
+        REQUIRE(math_saturating_add(1, -1) == 0);
+        REQUIRE(math_saturating_sub(-1, 1) == -2);
+    }
+}
