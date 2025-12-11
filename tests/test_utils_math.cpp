@@ -1,123 +1,190 @@
 #include <catch2/catch_test_macros.hpp>
 #include <climits>
 
+#include <math.h>
+
 extern "C" {
-    #include "utils_math.h"  // C headers in extern "C"
+#include "utils_math.h" // C headers in extern "C"
 }
 
 TEST_CASE("Math - Basic arithmetic functions", "[math][basic]") {
-    SECTION("Min and Max") {
-        REQUIRE(math_min(5, 10) == 5);      // Roept C functie aan!
-        REQUIRE(math_min(-5, 10) == -5);
-        REQUIRE(math_max(5, 10) == 10);
-    }
-    
-    SECTION("Clamp function") {
-        REQUIRE(math_clamp(15, 0, 10) == 10);
-        REQUIRE(math_clamp(-5, 0, 10) == 0);
-        REQUIRE(math_clamp(5, 0, 10) == 5);
-    }
-    
-    SECTION("Edge cases") {
-        REQUIRE(math_min(INT32_MIN, INT32_MAX) == INT32_MIN);
-        REQUIRE(math_max(INT32_MIN, INT32_MAX) == INT32_MAX);
-    }
+  SECTION("Min and Max") {
+    REQUIRE(math_min(5, 10) == 5); // Roept C functie aan!
+    REQUIRE(math_min(-5, 10) == -5);
+    REQUIRE(math_max(5, 10) == 10);
+  }
+
+  SECTION("Clamp function") {
+    REQUIRE(math_clamp(15, 0, 10) == 10);
+    REQUIRE(math_clamp(-5, 0, 10) == 0);
+    REQUIRE(math_clamp(5, 0, 10) == 5);
+  }
+
+  SECTION("Edge cases") {
+    REQUIRE(math_min(INT32_MIN, INT32_MAX) == INT32_MIN);
+    REQUIRE(math_max(INT32_MIN, INT32_MAX) == INT32_MAX);
+  }
 }
 
 TEST_CASE("Math - Mapping function", "[math][map]") {
-    SECTION("Basic tests") {
-        REQUIRE(math_map(5, 0, 10, 0, 100) == 50);
-        REQUIRE(math_map(5, 0, 10, 0, 1000) == 500);
-        REQUIRE(math_map(75, 0, 100, 0, 1000) == 750);
-    }
+  SECTION("Basic tests") {
+    REQUIRE(math_map(5, 0, 10, 0, 100) == 50);
+    REQUIRE(math_map(5, 0, 10, 0, 1000) == 500);
+    REQUIRE(math_map(75, 0, 100, 0, 1000) == 750);
+  }
 
-    SECTION("Edge cases") {
-        REQUIRE(math_map(0, 0, 10, 0, 100) == 0);
-        REQUIRE(math_map(10, 0, 10, 0, 100) == 100);
-    }
+  SECTION("Edge cases") {
+    REQUIRE(math_map(0, 0, 10, 0, 100) == 0);
+    REQUIRE(math_map(10, 0, 10, 0, 100) == 100);
+  }
 
-    SECTION("Outside of reach") {
-        REQUIRE(math_map(-5, 0, 10, 0, 100) == -50);
-        REQUIRE(math_map(15, 0, 10, 0, 100) == 150);
-    }
+  SECTION("Outside of reach") {
+    REQUIRE(math_map(-5, 0, 10, 0, 100) == -50);
+    REQUIRE(math_map(15, 0, 10, 0, 100) == 150);
+  }
 
-    SECTION("Divide-by-zero"){
-        REQUIRE(math_map(5, 10, 10, 0, 100) == 0);
-    }
-    
-    SECTION("Negative ranges") {
-        REQUIRE(math_map(-5, -10, 0, 0, 100) == 50);
-        REQUIRE(math_map(-5, -10, 0, -100, 0) == -50);
-    }
+  SECTION("Divide-by-zero") { REQUIRE(math_map(5, 10, 10, 0, 100) == 0); }
+
+  SECTION("Negative ranges") {
+    REQUIRE(math_map(-5, -10, 0, 0, 100) == 50);
+    REQUIRE(math_map(-5, -10, 0, -100, 0) == -50);
+  }
 }
 
 TEST_CASE("Math - Linear Interpolation (lerp)", "[math][lerp]") {
-    SECTION("Basic tests") {
-        REQUIRE(math_lerp(0, 100, 0) == 0);       // t = 0 → a
-        REQUIRE(math_lerp(0, 100, 128) == 50);    // t = 128 (~0.5) → halfway
-        REQUIRE(math_lerp(0, 100, 255) == 99);    // t = 255 → bijna b
-    }
+  SECTION("Basic tests") {
+    REQUIRE(math_lerp(0, 100, 0) == 0);    // t = 0 → a
+    REQUIRE(math_lerp(0, 100, 128) == 50); // t = 128 (~0.5) → halfway
+    REQUIRE(math_lerp(0, 100, 255) == 99); // t = 255 → bijna b
+  }
 
-    SECTION("Edge cases") {
-        REQUIRE(math_lerp(10, 20, 0) == 10);      // start value
-        REQUIRE(math_lerp(10, 20, 255) == 19);    // end value minus rounding
-    }
+  SECTION("Edge cases") {
+    REQUIRE(math_lerp(10, 20, 0) == 10);   // start value
+    REQUIRE(math_lerp(10, 20, 255) == 19); // end value minus rounding
+  }
 
-    SECTION("Negative ranges") {
-        REQUIRE(math_lerp(-10, 10, 128) == 0);    // halfway in negative->positive
-        REQUIRE(math_lerp(-20, -10, 128) == -15); // negative range
-    }
+  SECTION("Negative ranges") {
+    REQUIRE(math_lerp(-10, 10, 128) == 0);    // halfway in negative->positive
+    REQUIRE(math_lerp(-20, -10, 128) == -15); // negative range
+  }
 
-    SECTION("Reverse ranges (a > b)") {
-        REQUIRE(math_lerp(20, 10, 128) == 15);    // halfway down
-        REQUIRE(math_lerp(10, 0, 64) == 7);       // 1/4th down (64/256 ≈ 0.25)
-    }
+  SECTION("Reverse ranges (a > b)") {
+    REQUIRE(math_lerp(20, 10, 128) == 15); // halfway down
+    REQUIRE(math_lerp(10, 0, 64) == 7);    // 1/4th down (64/256 ≈ 0.25)
+  }
 
-    SECTION("Small ranges") {
-        REQUIRE(math_lerp(0, 1, 128) == 0);       // rounding towards 0
-        REQUIRE(math_lerp(0, 2, 128) == 1);       // halfway
-    }
+  SECTION("Small ranges") {
+    REQUIRE(math_lerp(0, 1, 128) == 0); // rounding towards 0
+    REQUIRE(math_lerp(0, 2, 128) == 1); // halfway
+  }
 }
 
 TEST_CASE("Math - saturating operations", "[math][saturating]") {
-    SECTION("Basic tests") {
-        REQUIRE(math_saturating_add(50, 50) == 100);
-        REQUIRE(math_saturating_sub(50, 50) == 0);
+  SECTION("Basic tests") {
+    REQUIRE(math_saturating_add(50, 50) == 100);
+    REQUIRE(math_saturating_sub(50, 50) == 0);
+  }
+
+  SECTION("Edge cases") {
+    // Saturating addition
+    REQUIRE(math_saturating_add(INT32_MAX, 1) == INT32_MAX);
+    REQUIRE(math_saturating_add(INT32_MAX, 100) == INT32_MAX);
+    REQUIRE(math_saturating_add(INT32_MIN, -1) == INT32_MIN);
+    REQUIRE(math_saturating_add(INT32_MIN, -1000) == INT32_MIN);
+
+    // Saturating subtraction
+    REQUIRE(math_saturating_sub(INT32_MAX, -1) == INT32_MAX);
+    REQUIRE(math_saturating_sub(INT32_MAX, -100) == INT32_MAX);
+    REQUIRE(math_saturating_sub(INT32_MIN, 1) == INT32_MIN);
+    REQUIRE(math_saturating_sub(INT32_MIN, 1000) == INT32_MIN);
+
+    // Normal boundaries (no saturation)
+    REQUIRE(math_saturating_add(INT32_MAX - 1, 1) == INT32_MAX);
+    REQUIRE(math_saturating_sub(INT32_MIN + 1, 1) == INT32_MIN);
+
+    // Mixed signs (should not saturate)
+    REQUIRE(math_saturating_add(INT32_MAX, -1) == INT32_MAX - 1);
+    REQUIRE(math_saturating_add(INT32_MIN, 1) == INT32_MIN + 1);
+    REQUIRE(math_saturating_sub(INT32_MAX, 1) == INT32_MAX - 1);
+    REQUIRE(math_saturating_sub(INT32_MIN, -1) == INT32_MIN + 1);
+
+    // Zero inputs
+    REQUIRE(math_saturating_add(0, 0) == 0);
+    REQUIRE(math_saturating_add(0, 1234) == 1234);
+    REQUIRE(math_saturating_add(0, -1234) == -1234);
+    REQUIRE(math_saturating_sub(0, 0) == 0);
+    REQUIRE(math_saturating_sub(0, 1234) == -1234);
+    REQUIRE(math_saturating_sub(0, -1234) == 1234);
+
+    // Small numbers, no saturation
+    REQUIRE(math_saturating_add(1, -1) == 0);
+    REQUIRE(math_saturating_sub(-1, 1) == -2);
+  }
+}
+
+TEST_CASE("math_is_power_of_two works correctly", "[math][bit]") {
+  SECTION("Zero is not a power of two") {
+    REQUIRE(math_is_power_of_two(0) == false);
+  }
+
+  SECTION("Exact powers of two return true") {
+    REQUIRE(math_is_power_of_two(1) == true);
+    REQUIRE(math_is_power_of_two(2) == true);
+    REQUIRE(math_is_power_of_two(4) == true);
+    REQUIRE(math_is_power_of_two(8) == true);
+    REQUIRE(math_is_power_of_two(16) == true);
+    REQUIRE(math_is_power_of_two(32) == true);
+    REQUIRE(math_is_power_of_two(64) == true);
+    REQUIRE(math_is_power_of_two(128) == true);
+    REQUIRE(math_is_power_of_two(256) == true);
+    REQUIRE(math_is_power_of_two(1024) == true);
+    REQUIRE(math_is_power_of_two(0x80000000) == true); // highest possible 2^31
+  }
+
+  SECTION("Non-powers of two return false") {
+    REQUIRE(math_is_power_of_two(3) == false);
+    REQUIRE(math_is_power_of_two(5) == false);
+    REQUIRE(math_is_power_of_two(6) == false);
+    REQUIRE(math_is_power_of_two(7) == false);
+    REQUIRE(math_is_power_of_two(9) == false);
+    REQUIRE(math_is_power_of_two(10) == false);
+    REQUIRE(math_is_power_of_two(12) == false);
+    REQUIRE(math_is_power_of_two(15) == false);
+    REQUIRE(math_is_power_of_two(18) == false);
+    REQUIRE(math_is_power_of_two(33) == false);
+    REQUIRE(math_is_power_of_two(100) == false);
+    REQUIRE(math_is_power_of_two(0xFFFFFFFF) == false);
+  }
+}
+
+
+TEST_CASE("math_next_power_of_two works correctly", "[math][bit]") {
+    SECTION("Edge cases") {
+        REQUIRE(math_next_power_of_two(0) == 1);
+        REQUIRE(math_next_power_of_two(1) == 1);
     }
 
-    SECTION("Edge cases") {
-        // Saturating addition
-        REQUIRE(math_saturating_add(INT32_MAX, 1) == INT32_MAX);
-        REQUIRE(math_saturating_add(INT32_MAX, 100) == INT32_MAX);
-        REQUIRE(math_saturating_add(INT32_MIN, -1) == INT32_MIN);
-        REQUIRE(math_saturating_add(INT32_MIN, -1000) == INT32_MIN);
+    SECTION("Exact powers of two stay the same") {
+        REQUIRE(math_next_power_of_two(2) == 2);
+        REQUIRE(math_next_power_of_two(4) == 4);
+        REQUIRE(math_next_power_of_two(8) == 8);
+        REQUIRE(math_next_power_of_two(16) == 16);
+        REQUIRE(math_next_power_of_two(32) == 32);
+    }
 
-        // Saturating subtraction
-        REQUIRE(math_saturating_sub(INT32_MAX, -1) == INT32_MAX);
-        REQUIRE(math_saturating_sub(INT32_MAX, -100) == INT32_MAX);
-        REQUIRE(math_saturating_sub(INT32_MIN, 1) == INT32_MIN);
-        REQUIRE(math_saturating_sub(INT32_MIN, 1000) == INT32_MIN);
+    SECTION("Values between powers of two go to next power") {
+        REQUIRE(math_next_power_of_two(3) == 4);
+        REQUIRE(math_next_power_of_two(5) == 8);
+        REQUIRE(math_next_power_of_two(6) == 8);
+        REQUIRE(math_next_power_of_two(7) == 8);
+        REQUIRE(math_next_power_of_two(9) == 16);
+        REQUIRE(math_next_power_of_two(10) == 16);
+        REQUIRE(math_next_power_of_two(17) == 32);
+        REQUIRE(math_next_power_of_two(33) == 64);
+    }
 
-        // Normal boundaries (no saturation)
-        REQUIRE(math_saturating_add(INT32_MAX - 1, 1) == INT32_MAX);
-        REQUIRE(math_saturating_sub(INT32_MIN + 1, 1) == INT32_MIN);
-
-        // Mixed signs (should not saturate)
-        REQUIRE(math_saturating_add(INT32_MAX, -1) == INT32_MAX - 1);
-        REQUIRE(math_saturating_add(INT32_MIN, 1) == INT32_MIN + 1);
-        REQUIRE(math_saturating_sub(INT32_MAX, 1) == INT32_MAX - 1);
-        REQUIRE(math_saturating_sub(INT32_MIN, -1) == INT32_MIN + 1);
-
-        // Zero inputs
-        REQUIRE(math_saturating_add(0, 0) == 0);
-        REQUIRE(math_saturating_add(0, 1234) == 1234);
-        REQUIRE(math_saturating_add(0, -1234) == -1234);
-        REQUIRE(math_saturating_sub(0, 0) == 0);
-        REQUIRE(math_saturating_sub(0, 1234) == -1234);
-        REQUIRE(math_saturating_sub(0, -1234) == 1234);
-
-        // Small numbers, no saturation
-        REQUIRE(math_saturating_add(1, -1) == 0);
-        REQUIRE(math_saturating_sub(-1, 1) == -2);
+    SECTION("Large values") {
+        REQUIRE(math_next_power_of_two(0x7FFFFFFF) == 0x80000000);
+        REQUIRE(math_next_power_of_two(0x80000000) == 0x80000000);
     }
 }

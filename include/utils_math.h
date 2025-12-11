@@ -32,6 +32,33 @@ int32_t math_saturating_sub(int32_t a, int32_t b);
 
 // Bit manipulation
 bool math_is_power_of_two(uint32_t value);
+
+/**
+ * @brief Compute the smallest power of two >= input.
+ *
+ * Algorithm (bit-twiddling):
+ * 1. If value is 0, return 1 (by definition)
+ * 2. Subtract 1: ensures exact powers of two stay the same
+ *    Example: 8 -> 7 (0b1000 -> 0b0111)
+ * 3. Spread the highest set bit to the right:
+ *       value |= value >> 1;
+ *       value |= value >> 2;
+ *       value |= value >> 4;
+ *       value |= value >> 8;
+ *       value |= value >> 16;
+ *    Now all bits below the highest 1 are set:
+ *       e.g., 0b0111 -> 0b0111 (unchanged for small numbers)
+ *             0b1010 -> 0b1111
+ * 4. Add 1: the value becomes the next power of two
+ *       0b0111 + 1 -> 0b1000 (8)
+ *
+ * @param value Input number
+ * @return uint32_t Next power of two >= value
+ *
+ * @example
+ * math_next_power_of_two(5) -> 8
+ * math_next_power_of_two(16) -> 16
+ */
 uint32_t math_next_power_of_two(uint32_t value);
 uint8_t math_count_bits_set(uint32_t value);
 uint32_t math_reverse_bits(uint32_t value);
