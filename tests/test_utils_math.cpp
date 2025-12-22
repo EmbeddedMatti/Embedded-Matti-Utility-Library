@@ -181,10 +181,31 @@ TEST_CASE("math_next_power_of_two works correctly", "[math][bit]") {
         REQUIRE(math_next_power_of_two(10) == 16);
         REQUIRE(math_next_power_of_two(17) == 32);
         REQUIRE(math_next_power_of_two(33) == 64);
-    }
+  }
 
-    SECTION("Large values") {
-        REQUIRE(math_next_power_of_two(0x7FFFFFFF) == 0x80000000);
-        REQUIRE(math_next_power_of_two(0x80000000) == 0x80000000);
-    }
+  SECTION("Large values") {
+      REQUIRE(math_next_power_of_two(0x7FFFFFFF) == 0x80000000);
+      REQUIRE(math_next_power_of_two(0x80000000) == 0x80000000);
+  }
+}
+
+
+TEST_CASE("math_count_bits_set works correctly", "[math][bit]") {
+  
+  SECTION("Zero and single-bit values") {
+    REQUIRE(math_count_bits_set(0u) == 0);
+    REQUIRE(math_count_bits_set(1u) == 1);
+    REQUIRE(math_count_bits_set(1u << 31) == 1); // MSB
+  }
+
+  SECTION("Dense bit patterns") {
+    REQUIRE(math_count_bits_set(0xFFFFFFFFu) == 32);
+    REQUIRE(math_count_bits_set(0xFFFF0000u) == 16);
+    REQUIRE(math_count_bits_set(0x0000FFFFu) == 16);
+  }
+
+  SECTION("Alternating patterns") {
+    REQUIRE(math_count_bits_set(0b10101010101010101010101010101010u) == 16);
+    REQUIRE(math_count_bits_set(0b01010101010101010101010101010101u) == 16);
+  }
 }
