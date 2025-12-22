@@ -22,13 +22,15 @@ extern "C" {
  *
  * Edge cases / notes:
  * - Works correctly for negative numbers.
- * - Handles equal numbers by returning either value (since they are equal).
+ * - Handles equal numbers by returning either value (since they are equal);.
  * - No overflow risk because it only compares and returns values.
  *
  * Examples:
- * math_min(5, 10) -> 5
- * math_min(-3, -7) -> -7
- * math_min(42, 42) -> 42
+ * \code{.c}
+ * math_min(5, 10);    // Returns 5
+ * math_min(-3, -7);   // Returns -7
+ * math_min(42, 42);   // Returns 42
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Return the lesser of the two."
@@ -56,9 +58,11 @@ int32_t math_min(int32_t a, int32_t b);
  * - No overflow risk because it only compares and returns values.
  *
  * Examples:
- * math_max(5, 10) -> 10
- * math_max(-3, -7) -> -3
- * math_max(42, 42) -> 42
+ * \code{.c}
+ * math_max(5, 10);  // Returns 10
+ * math_max(-3, -7); // Returns -3
+ * math_max(42, 42); // Returns 42
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Return the greater of the two."
@@ -85,9 +89,11 @@ int32_t math_max(int32_t a, int32_t b);
  * - Works correctly for zero and positive numbers.
  *
  * Examples:
- * math_abs(-7) -> 7
- * math_abs(5) -> 5
- * math_abs(0) -> 0
+ * \code{.c}
+ * math_abs(-7); // Returns 7
+ * math_abs(5);  // Returns 5
+ * math_abs(0);  // Returns 0
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Flip negative numbers to positive, leave positive numbers as is."
@@ -113,10 +119,11 @@ int32_t math_abs(int32_t value);
  * - No overflow risk, as only comparison and constant returns are used.
  *
  * Examples:
- * math_sign(10) -> 1
- * math_sign(-42) -> -1
- * math_sign(0) -> 0
- *
+ * \code{.c}
+ * math_sign(10);    // Returns 1
+ * math_sign(-42);   // Returns -1
+ * math_sign(0);     // Returns 0
+ * \endcode
  * Optional mnemonic / summary:
  * - "Positive → 1, Negative → -1, Zero → 0."
  *
@@ -142,9 +149,11 @@ int32_t math_sign(int32_t value);
  * - No overflow risk from the comparisons themselves.
  *
  * Examples:
- * math_clamp(3, 5, 10) -> 5
- * math_clamp(12, 5, 10) -> 10
- * math_clamp(7, 5, 10) -> 7
+ * \code{.c}
+ * math_clamp(3, 5, 10);     // Returns 5
+ * math_clamp(12, 5, 10);    // Returns 10
+ * math_clamp(7, 5, 10);     // Returns 7
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Keep the value inside [min_val, max_val]."
@@ -164,7 +173,6 @@ float math_fmax(float a, float b);
 #endif
 
 // Interpolation & mapping
-
 /**
  * @brief Linear interpolation between two 32-bit integers.
  *
@@ -196,9 +204,11 @@ float math_fmax(float a, float b);
  * - Uses fixed-point arithmetic (no floating point)
  *
  * Examples:
- * math_lerp(10, 20, 0)    -> 10
- * math_lerp(10, 20, 128)  -> 15
- * math_lerp(10, 20, 255)  -> 19
+ * \code{.c}
+ * math_lerp(10, 20, 0);    // Returns 10
+ * math_lerp(10, 20, 128);  // Returns 15
+ * math_lerp(10, 20, 255);  // Returns 19
+ * \endcode
  *
  * Optional mnemonic:
  * - "Start + fraction of the difference"
@@ -245,10 +255,12 @@ int32_t math_lerp(int32_t a, int32_t b, uint8_t t);
  *   will extrapolate beyond the output range.
  *
  * Examples:
- * math_map(5, 0, 10, 0, 100)   -> 50
- * math_map(0, 0, 10, -1, 1)   -> -1
- * math_map(10, 0, 10, -1, 1)  -> 1
- * math_map(15, 0, 10, 0, 100) -> 150
+ * \code{.c}
+ * math_map(5, 0, 10, 0, 100);   // Returns 50
+ * math_map(0, 0, 10, -1, 1);    // Returns -1
+ * math_map(10, 0, 10, -1, 1);   // Returns 1
+ * math_map(15, 0, 10, 0, 100);  // Returns 150
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Shift → Scale → Divide → Offset"
@@ -283,9 +295,11 @@ int32_t math_map(int32_t value, int32_t in_min, int32_t in_max, int32_t out_min,
  * - Assumes standard two's complement representation of int32_t.
  *
  * Examples:
- * math_saturating_add(1000000000, 1500000000) -> 2147483647
- * math_saturating_add(-2000000000, -1500000000) -> -2147483648
- * math_saturating_add(100, 50) -> 150
+ * \code{.c}
+ * math_saturating_add(1000000000, 1500000000);      // Returns 2147483647
+ * math_saturating_add(-2000000000, -1500000000);    // Returns -2147483648
+ * math_saturating_add(100, 50);                     // Returns 150
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Add, but don’t overflow: clamp to INT32_MAX/MIN if needed."
@@ -314,9 +328,11 @@ int32_t math_saturating_add(int32_t a, int32_t b);
  * - Assumes standard two's complement representation of int32_t.
  *
  * Examples:
- * math_saturating_sub(2000000000, -1500000000) -> 2147483647
- * math_saturating_sub(-2000000000, 1500000000) -> -2147483648
- * math_saturating_sub(50, 20) -> 30
+ * \code{.c}
+ * math_saturating_sub(2000000000, -1500000000); // Returns 2147483647
+ * math_saturating_sub(-2000000000, 1500000000); // Returns -2147483648
+ * math_saturating_sub(50, 20);                  // Returns 30
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Subtract safely: clamp to INT32_MAX/MIN if overflow/underflow occurs."
@@ -346,10 +362,12 @@ int32_t math_saturating_sub(int32_t a, int32_t b);
  * - Very efficient bitwise check with O(1) complexity.
  *
  * Examples:
- * math_is_power_of_two(0) -> false
- * math_is_power_of_two(1) -> true
- * math_is_power_of_two(8) -> true
- * math_is_power_of_two(10) -> false
+ * \code{.c}
+ * math_is_power_of_two(0);  // Returns false
+ * math_is_power_of_two(1);  // Returns true
+ * math_is_power_of_two(8);  // Returns true
+ * math_is_power_of_two(10); // Returns false
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Only one bit set → power of two."
@@ -381,9 +399,11 @@ bool math_is_power_of_two(uint32_t value);
  * @param value Input number
  * @return uint32_t Next power of two >= value
  *
- * @example
- * math_next_power_of_two(5) -> 8
- * math_next_power_of_two(16) -> 16
+ * Examples:
+ * \code{.c}
+ * math_next_power_of_two(5);    // Returns 8
+ * math_next_power_of_two(16);   // Returns 16
+ * \endcode
  */
 uint32_t math_next_power_of_two(uint32_t value);
 
@@ -410,9 +430,11 @@ uint32_t math_next_power_of_two(uint32_t value);
  * - Simple and portable, but not the fastest method for large-scale bit counting.
  *
  * Examples:
- * math_count_bits_set(0) -> 0
- * math_count_bits_set(0b1011) -> 3
- * math_count_bits_set(0xFFFFFFFF) -> 32
+ * \code{.c}
+ * math_count_bits_set(0);           // Returns 0
+ * math_count_bits_set(0b1011);      // Returns 3
+ * math_count_bits_set(0xFFFFFFFF);  // Returns 32
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Shift and count each 1."
@@ -443,9 +465,11 @@ uint8_t math_count_bits_set(uint32_t value);
  * - No overflow risk.
  *
  * Examples:
- * math_reverse_bits(0x00000001) -> 0x80000000
- * math_reverse_bits(0xF0F0F0F0) -> 0x0F0F0F0F
- * math_reverse_bits(0x12345678) -> 0x1E6A2C48
+ * \code{.c}
+ * math_reverse_bits(0x00000001); // Returns 0x80000000
+ * math_reverse_bits(0xF0F0F0F0); // Returns 0x0F0F0F0F
+ * math_reverse_bits(0x12345678); // Returns 0x1E6A2C48
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Swap progressively larger bit groups until fully reversed."
@@ -473,9 +497,11 @@ uint32_t math_reverse_bits(uint32_t value);
  * - Useful for circular buffers or ring indices.
  *
  * Examples:
- * math_circular_increment(2, 5) -> 3
- * math_circular_increment(4, 5) -> 0
- * math_circular_increment(0, 3) -> 1
+ * \code{.c}
+ * math_circular_increment(2, 5); // Returns 3
+ * math_circular_increment(4, 5); // Returns 0
+ * math_circular_increment(0, 3); // Returns 1
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Add 1 and wrap around."
@@ -503,9 +529,11 @@ uint32_t math_circular_increment(uint32_t index, uint32_t size);
  * - Useful for circular buffers or ring indices.
  *
  * Examples:
- * math_circular_decrement(0, 5) -> 4
- * math_circular_decrement(3, 5) -> 2
- * math_circular_decrement(1, 3) -> 0
+ * \code{.c}
+ * math_circular_decrement(0, 5); // Returns 4
+ * math_circular_decrement(3, 5); // Returns 2
+ * math_circular_decrement(1, 3); // Returns 0
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Subtract 1 and wrap around if at 0."
@@ -537,9 +565,11 @@ uint32_t math_circular_decrement(uint32_t index, uint32_t size);
  * - Returns the floor of the exact average if the sum is odd.
  *
  * Examples:
- * math_average(5, 7) -> 6
- * math_average(10, 20) -> 15
- * math_average(-5, 5) -> 0
+ * \code{.c}
+ * math_average(5, 7);   // Returns 6
+ * math_average(10, 20); // Returns 15
+ * math_average(-5, 5);  // Returns 0
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Average safely: halve first, then adjust for remainders."
@@ -567,9 +597,11 @@ int32_t math_average(int32_t a, int32_t b);
  * - Assumes the input is within int32_t range.
  *
  * Examples:
- * math_constrain_angle_360(725) -> 5
- * math_constrain_angle_360(-45) -> 315
- * math_constrain_angle_360(360) -> 0
+ * \code{.c}
+ * math_constrain_angle_360(725); // Returns 5
+ * math_constrain_angle_360(-45); // Returns 315
+ * math_constrain_angle_360(360); // Returns 0
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Wrap any angle into [0, 360) degrees."
@@ -596,10 +628,12 @@ uint16_t math_constrain_angle_360(int32_t angle);
  * - Prevents small "noise" values from affecting calculations.
  *
  * Examples:
- * math_deadzone(5, 10) -> 0
- * math_deadzone(-8, 10) -> 0
- * math_deadzone(15, 10) -> 15
- * math_deadzone(-20, 10) -> -20
+ * \code{.c}
+ * math_deadzone(5, 10);     // Returns 0
+ * math_deadzone(-8, 10);    // Returns 0
+ * math_deadzone(15, 10);    // Returns 15
+ * math_deadzone(-20, 10);   // Returns -20
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Zero out small values below the threshold."
@@ -626,9 +660,11 @@ int32_t math_deadzone(int32_t value, int32_t deadzone);
  * - Returns true if `value` equals `threshold`.
  *
  * Examples:
- * math_step(10, 5) -> true
- * math_step(3, 5) -> false
- * math_step(5, 5) -> true
+ * \code{.c}
+ * math_step(10, 5); // Returns true
+ * math_step(3, 5);  // Returns false
+ * math_step(5, 5);  // Returns true
+ * \endcode
  *
  * Optional mnemonic / summary:
  * - "Step function: output true once threshold is reached."
