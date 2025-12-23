@@ -209,3 +209,16 @@ TEST_CASE("math_count_bits_set works correctly", "[math][bit]") {
     REQUIRE(math_count_bits_set(0b01010101010101010101010101010101u) == 16);
   }
 }
+
+TEST_CASE("math_reverse_bits", "[math][bit]") {
+  REQUIRE(math_reverse_bits(0x00000000u) == 0x00000000u);
+  REQUIRE(math_reverse_bits(0xFFFFFFFFu) == 0xFFFFFFFFu);
+
+  REQUIRE(math_reverse_bits(0x00000001u) == 0x80000000u);
+  REQUIRE(math_reverse_bits(0x80000000u) == 0x00000001u);
+
+  REQUIRE(math_reverse_bits(0x0000000Fu) == 0xF0000000u);
+  REQUIRE(math_reverse_bits(0xF0000000u) == 0x0000000Fu);
+
+  REQUIRE(math_reverse_bits(0x12345678u) == 0x1E6A2C48u);
+}
