@@ -252,3 +252,30 @@ TEST_CASE("math_circular_decrement", "[math][circular]") {
     REQUIRE(math_circular_decrement(0, 1) == 0);
   }
 }
+
+TEST_CASE("math_average", "[math][average]") {
+  SECTION("gelijke waarden") {
+    REQUIRE(math_average(0, 0) == 0);
+    REQUIRE(math_average(5, 5) == 5);
+    REQUIRE(math_average(-3, -3) == -3);
+  }
+
+  SECTION("even som") {
+    REQUIRE(math_average(2, 4) == 3);
+    REQUIRE(math_average(-2, -4) == -3);
+    REQUIRE(math_average(-6, 2) == -2);
+  }
+
+  SECTION("oneven som (afronding naar nul)") {
+    REQUIRE(math_average(1, 2) == 1);   // (1 + 2) / 2 = 1.5 → 1
+    REQUIRE(math_average(2, 3) == 2);
+    REQUIRE(math_average(-1, -2) == -1); // -1.5 → -1
+    REQUIRE(math_average(-1, 2) == 0);   // 0.5 → 0
+  }
+
+  SECTION("extreme waarden (geen overflow)") {
+    REQUIRE(math_average(INT32_MAX, INT32_MAX) == INT32_MAX);
+    REQUIRE(math_average(INT32_MIN, INT32_MIN) == INT32_MIN);
+    REQUIRE(math_average(INT32_MIN, INT32_MAX) == 0);
+  }
+}

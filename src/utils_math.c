@@ -141,7 +141,8 @@ uint32_t math_circular_decrement(uint32_t index, uint32_t size) {
 
 // Average calculations
 int32_t math_average(int32_t a, int32_t b) {
-    return (a / 2) + (b / 2) + ((a % 2 + b % 2) / 2);
+    int64_t sum = (int64_t)a + (int64_t)b;
+    return (int32_t)(sum / 2);
 }
 
 // Constrain angle to 0-359 degrees (voor embedded controls)

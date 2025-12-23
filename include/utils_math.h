@@ -546,37 +546,37 @@ uint32_t math_circular_decrement(uint32_t index, uint32_t size);
 
 // Specialized functions
 /**
- * @brief Computes the average of two 32-bit integers without overflowing.
+ * @brief Computes the average of two 32-bit signed integers without overflow.
  *
- * Step-by-step explanation:
- * 1. Divide each integer by 2 using integer division.
- *    Example: a = 5, b = 7 → 5 / 2 = 2, 7 / 2 = 3
- * 2. Add the halves together.
- *    Example: 2 + 3 = 5
- * 3. Handle the remaining remainders to ensure correct rounding.
- *    - Compute (a % 2 + b % 2) / 2
- *    Example: (5 % 2 + 7 % 2) / 2 → (1 + 1) / 2 = 1 → add to previous sum 5 + 1 = 6
- * 4. Return the final sum as the average.
- *    Example: math_average(5, 7) → 6
+ * This function calculates the average as if evaluating:
  *
- * Edge cases / notes:
- * - Prevents overflow that could occur with `(a + b) / 2`.
- * - Works correctly for negative numbers and zero.
- * - Returns the floor of the exact average if the sum is odd.
+ *     (a + b) / 2
+ *
+ * but avoids overflow by performing the addition using a 64-bit intermediate.
+ *
+ * Behavior details:
+ * - Uses C integer division semantics (rounding toward zero).
+ * - The result is identical to `(a + b) / 2` for all valid `int32_t` inputs.
+ * - Safe for all combinations of positive, negative, and mixed-sign values.
+ *
+ * Implementation notes:
+ * - A 64-bit intermediate is used to prevent overflow when adding `a` and `b`.
+ * - The final result is cast back to `int32_t`.
+ * - Suitable for embedded systems where correctness and defined behavior
+ *   are preferred over micro-optimizations.
  *
  * Examples:
  * \code{.c}
- * math_average(5, 7);   // Returns 6
- * math_average(10, 20); // Returns 15
- * math_average(-5, 5);  // Returns 0
+ * math_average(5, 7);             // Returns 6
+ * math_average(10, 20);           // Returns 15
+ * math_average(-5, 5);            // Returns 0
+ * math_average(INT32_MIN,
+ *              INT32_MAX);        // Returns 0
  * \endcode
  *
- * Optional mnemonic / summary:
- * - "Average safely: halve first, then adjust for remainders."
- *
- * @param a First 32-bit integer
- * @param b Second 32-bit integer
- * @return Integer average of `a` and `b`, rounded down if necessary
+ * @param a First 32-bit signed integer
+ * @param b Second 32-bit signed integer
+ * @return Integer average of @p a and @p b, rounded toward zero
  */
 int32_t math_average(int32_t a, int32_t b);
 
