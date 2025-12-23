@@ -222,3 +222,33 @@ TEST_CASE("math_reverse_bits", "[math][bit]") {
 
   REQUIRE(math_reverse_bits(0x12345678u) == 0x1E6A2C48u);
 }
+
+TEST_CASE("math_circular_increment", "[math][circular]") {
+  SECTION("normale increment") {
+    REQUIRE(math_circular_increment(0, 8) == 1);
+    REQUIRE(math_circular_increment(3, 8) == 4);
+  }
+
+  SECTION("wrap-around bij einde") {
+    REQUIRE(math_circular_increment(7, 8) == 0);
+  }
+
+  SECTION("size == 1") {
+    REQUIRE(math_circular_increment(0, 1) == 0);
+  }
+}
+
+TEST_CASE("math_circular_decrement", "[math][circular]") {
+  SECTION("normale decrement") {
+    REQUIRE(math_circular_decrement(5, 8) == 4);
+    REQUIRE(math_circular_decrement(1, 8) == 0);
+  }
+
+  SECTION("wrap-around bij begin") {
+    REQUIRE(math_circular_decrement(0, 8) == 7);
+  }
+
+  SECTION("size == 1") {
+    REQUIRE(math_circular_decrement(0, 1) == 0);
+  }
+}
