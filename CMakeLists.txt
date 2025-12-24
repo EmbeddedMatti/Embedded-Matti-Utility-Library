@@ -43,6 +43,7 @@ add_executable(test_matti_utils
     tests/test_main.cpp  # Catch2 main
     tests/test_utils_math.cpp
     tests/test_utils_ringbuffer.cpp
+    tests/test_utils_timer.cpp
 )
 
 # Link met je library en Catch2
