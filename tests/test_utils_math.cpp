@@ -341,3 +341,35 @@ TEST_CASE("math_deadzone", "[math][deadzone]") {
     REQUIRE(math_deadzone(INT32_MIN, 10) == INT32_MIN);
   }
 }
+
+TEST_CASE("math_step", "[math][step]") {
+
+    SECTION("value greater than threshold") {
+        REQUIRE(math_step(10, 5) == true);
+        REQUIRE(math_step(100, 50) == true);
+        REQUIRE(math_step(1, 0) == true);
+    }
+
+    SECTION("value equal to threshold") {
+        REQUIRE(math_step(5, 5) == true);
+        REQUIRE(math_step(0, 0) == true);
+        REQUIRE(math_step(-10, -10) == true);
+    }
+
+    SECTION("value less than threshold") {
+        REQUIRE(math_step(3, 5) == false);
+        REQUIRE(math_step(0, 10) == false);
+        REQUIRE(math_step(-5, 0) == false);
+        REQUIRE(math_step(-20, -10) == false);
+    }
+
+    SECTION("negative threshold") {
+        REQUIRE(math_step(-5, -10) == true);   // -5 >= -10
+        REQUIRE(math_step(-15, -10) == false); // -15 >= -10 → false
+    }
+
+    SECTION("mixed positive and negative") {
+        REQUIRE(math_step(5, -5) == true);  // 5 >= -5
+        REQUIRE(math_step(-5, 5) == false); // -5 >= 5 → false
+    }
+}
