@@ -145,19 +145,19 @@ int32_t math_average(int32_t a, int32_t b) {
     return (int32_t)(sum / 2);
 }
 
-// Constrain angle to 0-359 degrees (voor embedded controls)
+// Constrain angle to 0-359 degrees (for embedded controls)
 uint16_t math_constrain_angle_360(int32_t angle) {
     angle %= 360;
     if (angle < 0) angle += 360;
     return (uint16_t)angle;
 }
 
-// Deadzone calculation (voor joysticks/sensors)
-int32_t math_deadzone(int32_t value, int32_t deadzone) {
-    if (math_abs(value) < deadzone) {
-        return 0;
-    }
-    return value;
+// Deadzone calculation (for joysticks/sensors)
+int32_t math_deadzone(int32_t value, int32_t deadzone)
+{
+    if (deadzone <= 0) return value;
+    if (value >= deadzone || value <= -deadzone) return value;
+    return 0;
 }
 
 // Step function (comparison)

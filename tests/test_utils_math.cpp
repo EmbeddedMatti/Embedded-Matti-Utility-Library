@@ -306,3 +306,38 @@ TEST_CASE("math_constrain_angle_360", "[math][angle]") {
     REQUIRE(math_constrain_angle_360(INT32_MIN) < 360);
   }
 }
+
+TEST_CASE("math_deadzone", "[math][deadzone]") {
+
+  SECTION("zero value") {
+    REQUIRE(math_deadzone(0, 0) == 0);
+    REQUIRE(math_deadzone(0, 10) == 0);
+  }
+
+  SECTION("values inside deadzone") {
+    REQUIRE(math_deadzone(5, 10) == 0);
+    REQUIRE(math_deadzone(-5, 10) == 0);
+    REQUIRE(math_deadzone(9, 10) == 0);
+    REQUIRE(math_deadzone(-9, 10) == 0);
+  }
+
+  SECTION("values on deadzone boundary") {
+    REQUIRE(math_deadzone(10, 10) == 10);
+    REQUIRE(math_deadzone(-10, 10) == -10);
+  }
+
+  SECTION("values outside deadzone") {
+    REQUIRE(math_deadzone(15, 10) == 15);
+    REQUIRE(math_deadzone(-20, 10) == -20);
+  }
+
+  SECTION("deadzone equals zero") {
+    REQUIRE(math_deadzone(5, 0) == 5);
+    REQUIRE(math_deadzone(-5, 0) == -5);
+  }
+
+  SECTION("large int32_t values") {
+    REQUIRE(math_deadzone(INT32_MAX, 10) == INT32_MAX);
+    REQUIRE(math_deadzone(INT32_MIN, 10) == INT32_MIN);
+  }
+}

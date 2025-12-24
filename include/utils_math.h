@@ -612,34 +612,42 @@ int32_t math_average(int32_t a, int32_t b);
 uint16_t math_constrain_angle_360(int32_t angle);
 
 /**
- * @brief Applies a deadzone to a 32-bit integer, zeroing small values.
+ * @brief Applies a deadzone to a 32-bit signed integer, zeroing small values.
  *
- * Step-by-step explanation:
- * 1. Compute the absolute value of `value`.
- *    Example: value = -5, deadzone = 10 → math_abs(-5) = 5
- * 2. Compare the absolute value with `deadzone`.
- *    Example: 5 < 10 → true
- * 3. If the absolute value is less than `deadzone`, return 0; otherwise, return `value` unchanged.
- *    Example: -5 < 10 → return 0; 15 >= 10 → return 15
+ * This function suppresses small input values (e.g., sensor or joystick noise)
+ * by returning zero when the absolute value of the input is smaller than the
+ * specified deadzone threshold.
  *
- * Edge cases / notes:
- * - Works for negative, positive, and zero values.
- * - Assumes `deadzone >= 0`; behavior is undefined for negative deadzone.
- * - Prevents small "noise" values from affecting calculations.
+ * Step-by-step behavior:
+ * 1. If `deadzone <= 0`, the input `value` is returned unchanged.
+ * 2. If `value >= deadzone` or `value <= -deadzone`, return `value`.
+ * 3. Otherwise, return 0 (the value is within the deadzone).
+ *
+ * Important notes / edge cases:
+ * - Values exactly equal to the deadzone are preserved.
+ * - Safe for all `int32_t` values, including `INT32_MIN` and `INT32_MAX`.
+ * - Does not use `abs()` internally, so no overflow occurs for `INT32_MIN`.
+ * - Designed for embedded use where deterministic behavior is required.
  *
  * Examples:
  * \code{.c}
- * math_deadzone(5, 10);     // Returns 0
- * math_deadzone(-8, 10);    // Returns 0
- * math_deadzone(15, 10);    // Returns 15
- * math_deadzone(-20, 10);   // Returns -20
+ * math_deadzone(5, 10);         // Returns 0
+ * math_deadzone(-8, 10);        // Returns 0
+ * math_deadzone(10, 10);        // Returns 10
+ * math_deadzone(-10, 10);       // Returns -10
+ * math_deadzone(15, 10);        // Returns 15
+ * math_deadzone(-20, 10);       // Returns -20
+ * math_deadzone(42, 0);         // Returns 42
+ * math_deadzone(INT32_MIN, 10); // Returns INT32_MIN
+ * math_deadzone(INT32_MAX, 10); // Returns INT32_MAX
  * \endcode
  *
- * Optional mnemonic / summary:
- * - "Zero out small values below the threshold."
+ * Summary:
+ * - "Zero out values whose magnitude is smaller than the deadzone."
  *
- * @param value Input 32-bit integer
- * @param deadzone Threshold below which the value is zeroed
+ * @param value    Input value (signed 32-bit integer)
+ * @param deadzone Threshold below which the value is zeroed.
+ *                 If `deadzone <= 0`, the input value is returned unchanged.
  * @return 0 if |value| < deadzone, otherwise `value`
  */
 int32_t math_deadzone(int32_t value, int32_t deadzone);
