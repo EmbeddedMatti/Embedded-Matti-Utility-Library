@@ -279,3 +279,30 @@ TEST_CASE("math_average", "[math][average]") {
     REQUIRE(math_average(INT32_MIN, INT32_MAX) == 0);
   }
 }
+
+TEST_CASE("math_constrain_angle_360", "[math][angle]") {
+
+  SECTION("zero angle") {
+    REQUIRE(math_constrain_angle_360(0) == 0);
+  }
+
+  SECTION("positive angles") {
+    REQUIRE(math_constrain_angle_360(180) == 180);
+    REQUIRE(math_constrain_angle_360(359) == 359);
+    REQUIRE(math_constrain_angle_360(360) == 0);
+    REQUIRE(math_constrain_angle_360(725) == 5);
+  }
+
+  SECTION("negative angles") {
+    REQUIRE(math_constrain_angle_360(-45) == 315);
+    REQUIRE(math_constrain_angle_360(-180) == 180);
+    REQUIRE(math_constrain_angle_360(-359) == 1);
+    REQUIRE(math_constrain_angle_360(-360) == 0);
+    REQUIRE(math_constrain_angle_360(-725) == 355);
+  }
+
+  SECTION("extreme int32_t values") {
+    REQUIRE(math_constrain_angle_360(INT32_MAX) < 360);
+    REQUIRE(math_constrain_angle_360(INT32_MIN) < 360);
+  }
+}
