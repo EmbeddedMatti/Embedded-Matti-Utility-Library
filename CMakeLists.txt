@@ -40,8 +40,9 @@ target_include_directories(matti_utils PUBLIC include)
 
 # Test executable
 add_executable(test_matti_utils
-    tests/test_utils_math.cpp
     tests/test_main.cpp  # Catch2 main
+    tests/test_utils_math.cpp
+    tests/test_utils_ringbuffer.cpp
 )
 
 # Link met je library en Catch2
