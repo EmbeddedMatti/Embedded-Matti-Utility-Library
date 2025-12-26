@@ -13,18 +13,3 @@ bool timer_periodic(tick_t *last, tick_t now, tick_t period) {
     }
     return false;
 }
-
-/* Debounce helper */
-bool timer_debounce(tick_t *state_time,
-                    bool last_stable_state,
-                    bool input,
-                    tick_t now,
-                    tick_t debounce)
-{
-    if (input != last_stable_state) {
-        *state_time = now;   // reset timer
-        return false;        // not yet stable
-    }
-
-    return (tick_t)(now - *state_time) >= debounce;
-}
