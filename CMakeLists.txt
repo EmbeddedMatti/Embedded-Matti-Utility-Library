@@ -67,6 +67,7 @@ add_executable(test_matti_utils
     tests/test_utils_ringbuffer.cpp
     tests/test_utils_timer.cpp
     tests/test_utils_memory.cpp
+    tests/test_utils_misc.cpp
 )
 
 target_link_libraries(test_matti_utils
