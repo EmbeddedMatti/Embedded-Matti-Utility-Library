@@ -30,7 +30,7 @@ Deze library biedt **generieke, herbruikbare functies** voor microcontroller-pro
 | ------------------ | ---------------------------------------------------------------------------- |
 | `utils_math`       | Clamp, min/max, abs, sign, lerp, map, bitmanipulatie, saturating arithmetic  |
 | `utils_ringbuffer` | Ringbuffer/circular queue implementatie, push/pop/peek                       |
-| `utils_timer`      | Timer abstraction, timeout checkers, periodic tasks, debounce helper         |
+| `utils_timer`      | Timer abstraction, timeout checkers, periodic tasks
 | `utils_log`        | Logging macros (`LOG_INFO`, `LOG_WARN`, `LOG_ERROR`), assert macros          |
 | `utils_crc`        | CRC8 / CRC16 / CRC32, checksum functies                                      |
 | `utils_memory`     | Safe memory functions, string helpers, integer ↔ string conversions          |

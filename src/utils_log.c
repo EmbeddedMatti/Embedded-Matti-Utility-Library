@@ -33,6 +33,7 @@ void log_init(log_output_fn_t output_fn)
     log_output = output_fn;
 }
 
+
 void log_write(log_level_t level,
                const char *file,
                int line,
