@@ -1,4 +1,3 @@
-
 Put Doxygen comments in .h files
 
 This is where all public interfaces live.
@@ -61,3 +60,45 @@ Template:
  */
 <return_type> <FunctionName>(<parameter_list>);
 ```
+
+-------------------------------------------------------------------------
+
+You are a technical documentation writer. Write a Doxygen @page 
+documentation example for the following C library:
+
+## Library Purpose
+[Brief description of what the library does]
+
+## Header File
+[Paste the .h file content]
+
+## Requirements for the @page documentation:
+
+1. **Structure**: Use Doxygen @page, @section, @subsection, and @code blocks
+
+2. **Content to include** (in this order):
+   - Brief introduction explaining what users will learn
+   - Prerequisites or setup (if any)
+   - 3-4 progressively complex examples with @code{.c} blocks
+   - Expected output for each example
+   - Configuration options section
+   - One "real-world integration" example (e.g., embedded system)
+   - Common pitfalls or edge cases
+   - @see references to related APIs
+
+3. **Code examples should**:
+   - Be compilable and correct
+   - Include comments explaining each step
+   - Show different API functions or options
+   - Demonstrate error handling or edge cases
+
+4. **Output format**:
+   - Wrap in /** @page name Title */ comment block
+   - Use @code{.c} for C code blocks
+   - Use @code for plain output/console sections
+   - Keep formatting consistent with [example style shown above]
+
+5. **Tone**: Technical but accessible to intermediate C developers
+
+Generate the complete @page block now:
+

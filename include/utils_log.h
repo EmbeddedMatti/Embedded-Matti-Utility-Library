@@ -185,6 +185,93 @@ void log_write(log_level_t level,
 #define LOG_ASSERT(x) ((void)0)
 #endif
 
+/* =========================
+ * Quick Start Example
+ * ========================= */
+ 
+/**
+ * @page logging_quickstart Logging Quick Start Guide
+ *
+ * @section example_basic Basic Example
+ *
+ * Here's a minimal example to get started with the logging library:
+ *
+ * @code{.c}
+ * #include "utils_log.h"
+ * #include <stdio.h>
+ *
+ * // Custom output function (or use printf directly)
+ * void my_logger(const char *msg) {
+ *     printf("%s", msg);
+ * }
+ *
+ * int main(void) {
+ *     // Initialize logging with output function
+ *     log_init(my_logger);
+ *
+ *     // Use the logging macros
+ *     LOG_INFO("Application started");
+ *     LOG_DEBUG("Debug information: counter = %d", 42);
+ *     LOG_WARN("Warning: low battery at %d%%", 15);
+ *     LOG_ERROR("Error: failed to open file: %s", "config.txt");
+ *
+ *     // Assertions for debugging
+ *     int value = 100;
+ *     LOG_ASSERT(value > 0);  // Passes
+ *     LOG_ASSERT(value < 50); // Would fail and infinite loop
+ *
+ *     // Disable logging
+ *     log_init(NULL);
+ *     LOG_INFO("This won't print");
+ *
+ *     return 0;
+ * }
+ * @endcode
+ *
+ * @section example_output Expected Output
+ *
+ * @code
+ * [I] main.c:12 Application started
+ * [D] main.c:13 Debug information: counter = 42
+ * [W] main.c:14 Warning: low battery at 15%
+ * [E] main.c:15 Error: failed to open file: config.txt
+ * @endcode
+ *
+ * @section example_configuration Compile-Time Configuration
+ *
+ * Customize logging behavior in your build system or source:
+ *
+ * @code{.c}
+ * // In your build flags or at the top of your file:
+ * #define LOG_ENABLE 1              // Enable/disable logging globally
+ * #define LOG_LEVEL LOG_LEVEL_INFO  // Set minimum log level
+ * #define LOG_BUFFER_SIZE 256       // Adjust buffer size
+ * #define LOG_ASSERT_ENABLE 1       // Enable/disable assertions
+ *
+ * #include "utils_log.h"
+ * @endcode
+ *
+ * @section example_embedded Embedded Systems Integration
+ *
+ * For embedded systems, replace the output function with UART, RTT, or Flash:
+ *
+ * @code{.c}
+ * // UART example
+ * void uart_logger(const char *msg) {
+ *     uart_send_string(msg);
+ * }
+ *
+ * // SEGGER RTT example
+ * void rtt_logger(const char *msg) {
+ *     SEGGER_RTT_WriteString(0, msg);
+ * }
+ *
+ * void init_logging(void) {
+ *     log_init(uart_logger);  // or rtt_logger, etc.
+ * }
+ * @endcode
+ */
+
 #ifdef __cplusplus
 }
 #endif
