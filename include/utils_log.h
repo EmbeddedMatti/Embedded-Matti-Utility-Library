@@ -1093,6 +1093,157 @@ build:
 	$(CC) main.o utils_log.o -o app
 @endcode
 
+@subsection log_meson Meson
+
+Create **meson_options.txt** to define logging options:
+
+@code{meson}
+option('log_enable', type: 'boolean', value: true,
+       description: 'Enable logging globally')
+option('log_level', type: 'combo',
+       choices: ['error', 'warn', 'info', 'debug'],
+       value: 'info',
+       description: 'Minimum log level')
+option('log_buffer_size', type: 'integer', value: 128,
+       description: 'Log message buffer size')
+option('log_assert_enable', type: 'boolean', value: true,
+       description: 'Enable debug assertions')
+option('log_sink', type: 'combo',
+       choices: ['printf', 'uart', 'rtt', 'ringbuffer', 'none'],
+       value: 'printf',
+       description: 'Logging output sink')
+@endcode
+
+Configure in your **meson.build**:
+
+@code{meson}
+# Get options from user
+log_enable = get_option('log_enable')
+log_level = get_option('log_level')
+log_buffer_size = get_option('log_buffer_size')
+log_assert_enable = get_option('log_assert_enable')
+log_sink = get_option('log_sink')
+
+# Map log level string to definition
+log_level_map = {
+    'error': 'LOG_LEVEL_ERROR',
+    'warn': 'LOG_LEVEL_WARN',
+    'info': 'LOG_LEVEL_INFO',
+    'debug': 'LOG_LEVEL_DEBUG'
+}
+
+log_level_def = log_level_map[log_level]
+
+# Define project-wide compile definitions
+add_project_arguments(
+    '-DLOG_ENABLE=' + (log_enable ? '1' : '0'),
+    '-DLOG_LEVEL=' + log_level_def,
+    '-DLOG_BUFFER_SIZE=' + log_buffer_size.to_string(),
+    '-DLOG_ASSERT_ENABLE=' + (log_assert_enable ? '1' : '0'),
+    language: 'c'
+)
+
+# Build sources based on sink selection
+sources = ['utils_log.c', 'main.c']
+
+if log_sink == 'uart'
+    sources += 'drivers/uart_driver.c'
+    add_project_arguments('-DLOG_SINK_UART', language: 'c')
+elif log_sink == 'rtt'
+    sources += 'SEGGER_RTT.c'
+    add_project_arguments('-DLOG_SINK_RTT', language: 'c')
+elif log_sink == 'ringbuffer'
+    sources += 'ringbuffer.c'
+    add_project_arguments('-DLOG_SINK_RINGBUFFER', language: 'c')
+elif log_sink == 'none'
+    add_project_arguments('-DLOG_SINK_NONE', language: 'c')
+endif
+
+executable('app',
+    sources: sources,
+    dependencies: []
+)
+@endcode
+
+**Build with different profiles:**
+
+@code{.sh}
+# Debug build (all messages, assertions enabled)
+meson setup build-debug -Dlog_level=debug -Dlog_assert_enable=true -Dlog_sink=printf
+meson compile -C build-debug
+
+# Release build (info and up, assertions disabled)
+meson setup build-release -Dlog_level=info -Dlog_assert_enable=false -Dlog_sink=uart
+meson compile -C build-release
+
+# Production build (no logging)
+meson setup build-prod -Dlog_enable=false -Dlog_assert_enable=false -Dlog_sink=none
+meson compile -C build-prod
+
+# View current build options
+meson configure build-debug
+@endcode
+
+**Quick-start scripts:**
+
+For convenience, create shell scripts to build with predefined profiles:
+
+@code{.sh}
+#!/bin/bash
+# build-debug.sh
+meson setup build-debug \
+    -Dlog_level=debug \
+    -Dlog_assert_enable=true \
+    -Dlog_sink=printf \
+    -Dbuildtype=debug
+meson compile -C build-debug
+@endcode
+
+@code{.sh}
+#!/bin/bash
+# build-release.sh
+meson setup build-release \
+    -Dlog_level=info \
+    -Dlog_assert_enable=false \
+    -Dlog_sink=uart \
+    -Dbuildtype=release
+meson compile -C build-release
+@endcode
+
+@code{.sh}
+#!/bin/bash
+# build-prod.sh
+meson setup build-prod \
+    -Dlog_enable=false \
+    -Dlog_assert_enable=false \
+    -Dlog_sink=none \
+    -Dbuildtype=release \
+    -Doptimization=3
+meson compile -C build-prod
+@endcode
+
+**Usage:**
+
+@code{.sh}
+# Simply run the scripts
+./build-debug.sh    # Rebuild debug version
+./build-release.sh  # Rebuild release version
+./build-prod.sh     # Rebuild production version
+
+# Or use meson configure to change options without rebuilding
+meson configure build-debug -Dlog_level=info  # Switch to info-level logging
+meson compile -C build-debug
+@endcode
+
+@note **Advantages of Meson:**
+- ✅ Cleaner syntax than CMake
+- ✅ Options are explicit and type-safe
+- ✅ Conditional source compilation (UART, RTT, ringbuffer)
+- ✅ `meson configure` shows current settings
+- ✅ Out-of-tree builds enforced (cleaner working directory)
+- ✅ Fast cross-compilation support
+- ✅ Modern dependency management
+
 ---
 
 @section log_see_also See Also
