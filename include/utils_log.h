@@ -9,6 +9,12 @@ extern "C" {
  * Configuratie
  * ========================= */
 
+/* Log level definities (als #define zodat preprocessor ze kent) */
+#define LOG_LEVEL_ERROR  0
+#define LOG_LEVEL_WARN   1
+#define LOG_LEVEL_INFO   2
+#define LOG_LEVEL_DEBUG  3
+
 /* Logging globaal aan/uit */
 #ifndef LOG_ENABLE
 #define LOG_ENABLE 1
@@ -33,12 +39,7 @@ extern "C" {
  * Types
  * ========================= */
 
-typedef enum {
-    LOG_LEVEL_ERROR = 0,
-    LOG_LEVEL_WARN,
-    LOG_LEVEL_INFO,
-    LOG_LEVEL_DEBUG
-} log_level_t;
+typedef int log_level_t;
 
 /* Output callback (UART, printf, RTT, etc.) */
 typedef void (*log_output_fn_t)(const char *msg);
