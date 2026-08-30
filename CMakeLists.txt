@@ -1,11 +1,7 @@
 cmake_minimum_required(VERSION 3.14)
 project(embedded_matti_utils_test LANGUAGES C CXX)
 
-# ============================================================
-# Global config
-# ============================================================
-
-# 🔑 ESSENTIEEL voor LSP
+# ESSENTIEEL voor LSP
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Taalstandaarden
@@ -22,10 +18,7 @@ endif()
 
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
 
-# ============================================================
 # Catch2
-# ============================================================
-
 include(FetchContent)
 FetchContent_Declare(
     Catch2
@@ -34,10 +27,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
-# ============================================================
 # Library
-# ============================================================
-
 add_library(matti_utils STATIC
     src/utils_math.c
     src/utils_ringbuffer.c
@@ -58,10 +48,7 @@ target_compile_options(matti_utils
         $<$<CONFIG:Debug>:-g -O0 -Wall -Wextra>
 )
 
-# ============================================================
 # Tests (non-logging)
-# ============================================================
-
 add_executable(test_matti_utils
     tests/test_utils_math.cpp
     tests/test_utils_ringbuffer.cpp
@@ -76,9 +63,7 @@ target_link_libraries(test_matti_utils
         Catch2::Catch2WithMain
 )
 
-# ============================================================
 # Tests (logging – compile-time configs)
-# ============================================================
 
 # ---- Debug logging (alles aan) ----
 add_executable(test_utils_log_debug
@@ -132,10 +117,7 @@ target_compile_definitions(test_utils_log_disabled
         LOG_ENABLE=0
 )
 
-# ============================================================
 # CTest integration
-# ============================================================
-
 enable_testing()
 include(Catch)
 

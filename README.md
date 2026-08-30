@@ -1,125 +1,102 @@
 # Embedded Matti Utility Library
 
-**Platformonafhankelijke, compacte en modulaire C-library voor embedded projecten**
+    **Platform-independent, compact, and modular C library for embedded projects**
 
-Deze library biedt **generieke, herbruikbare functies** voor microcontroller-projecten, zonder dat er een volledige HAL of complex framework nodig is. Het doel is om een **portable toolbox** te hebben die in vrijwel elk project bruikbaar is en eenvoudig in C++ kan worden gebruikt.
+    This library provides **generic, reusable functions** for microcontroller projects, without requiring a full HAL or a complex framework. The goal is to have a **portable toolbox** that can be used in virtually any project and is easy to use from C++ as well.
 
----
+    ---
 
 ## Features
 
-* **Modulair en lichtgewicht** – kleine headers en source-bestanden, makkelijk te integreren.
-* **Platformonafhankelijk** – geen registers, geen hardware-specifieke code.
-* **C en C++ compatibel** – met `extern "C"` voor headers.
-* **Zero dynamic memory** – volledig statisch, geschikt voor embedded systemen.
-* **Kernfunctionaliteit** die in bijna elk project van pas komt:
+    * **Modular and lightweight** – small headers and source files, easy to integrate.
+    * **Platform-independent** – no registers, no hardware-specific code.
+    * **C and C++ compatible** – uses `extern "C"` in headers.
+    * **Zero dynamic memory** – fully static, suitable for embedded systems.
+    * **Core functionality** useful in almost every project:
+      * Ring buffers, queues, and stacks
+      * Timing and delay helpers
+      * Math and bit manipulation functions
+      * Logging and assert macros
+      * CRC / checksum functions
+      * Safe memory and string helpers
+      * Small data structures and misc utilities
 
-  * Ringbuffers, queues en stacks
-  * Timing- en delay helpers
-  * Math- en bitmanipulatie functies
-  * Logging en assert macros
-  * CRC / checksum functies
-  * Safe memory- en string-helpers
-  * Kleine datastructuren en misc utilities
+    ---
 
----
+## Module Overview
 
-## Module Overzicht
+    | Module             | Functionality                                                                |
+    | ------------------ | ----------------------------------------------------------------------------- |
+    | `utils_math`       | Clamp, min/max, abs, sign, lerp, map, bit manipulation, saturating arithmetic |
+    | `utils_ringbuffer` | Ring buffer / circular queue implementation, push/pop/peek                    |
+    | `utils_timer`      | Timer abstraction, timeout checkers, periodic tasks                           |
+    | `utils_log`        | Logging macros (`LOG_INFO`, `LOG_WARN`, `LOG_ERROR`), assert macros           |
+    | `utils_crc`        | CRC8 / CRC16 / CRC32, checksum functions                                      |
+    | `utils_memory`     | Safe memory functions, string helpers, integer <-> string conversions          |
+    | `utils_misc`       | Boolean/flag helpers, array helpers, pseudo-random generator, static asserts  |
 
-| Module             | Functionaliteit                                                              |
-| ------------------ | ---------------------------------------------------------------------------- |
-| `utils_math`       | Clamp, min/max, abs, sign, lerp, map, bitmanipulatie, saturating arithmetic  |
-| `utils_ringbuffer` | Ringbuffer/circular queue implementatie, push/pop/peek                       |
-| `utils_timer`      | Timer abstraction, timeout checkers, periodic tasks
-| `utils_log`        | Logging macros (`LOG_INFO`, `LOG_WARN`, `LOG_ERROR`), assert macros          |
-| `utils_crc`        | CRC8 / CRC16 / CRC32, checksum functies                                      |
-| `utils_memory`     | Safe memory functions, string helpers, integer ↔ string conversions          |
-| `utils_misc`       | Boolean/flag helpers, array helpers, pseudo-random generator, static asserts |
-
----
+    ---
 
 ## Installation
 
-Kopieer de map `include/` en `src/` naar je project:
+    Copy the `include/` and `src/` folders into your project:
 
-```
-my_project/
-├─ src/
-├─ include/
-│   └─ utils_math.h
-│   └─ ...
-└─ main.c
-```
+    ```
+    my_project/
+    ├─ src/
+    ├─ include/
+    │   └─ utils_math.h
+    │   └─ ...
+    └─ main.c
+    ```
 
-Voeg de source-bestanden toe aan je build-systeem of Makefile.
+    Add the source files to your build system or Makefile.
 
----
+    ---
 
-## Gebruik
+## Documentation
 
-### Voorbeeld: Ringbuffer
+    Full API documentation, including usage examples for every module, is generated with Doxygen. To generate the documentation just run 'doxygen Doxyfile'.
 
-```c
-#include "utils_ringbuffer.h"
-
-#define BUFFER_SIZE 16
-uint8_t buffer_data[BUFFER_SIZE];
-ringbuffer_t rb;
-
-int main(void) {
-    ringbuffer_init(&rb, buffer_data, BUFFER_SIZE);
-
-    ringbuffer_push(&rb, 42);
-    uint8_t val;
-    if(ringbuffer_pop(&rb, &val)) {
-        LOG_INFO("Value popped from ringbuffer");
-    }
-}
-```
-
-### Voorbeeld: Timer
-
-```c
-#include "utils_timer.h"
-
-uint32_t timer;
-
-int main(void) {
-    timer_start(&timer);
-
-    while(1) {
-        if(timer_elapsed(&timer, 1000)) {
-            LOG_INFO("1 second elapsed");
-            timer_start(&timer); // reset timer
-        }
-    }
-}
-```
-
----
+    ---
 
 ## Logging
 
-De library gebruikt **abstracte logging** via een extern function pointer. Je kunt zelf definiëren waar de output heen gaat (UART, SWO, printf, etc.):
+    The library uses **abstract logging** via an external function pointer. You define yourself where the output goes (UART, SWO, printf, etc.):
 
-```c
-extern void log_output(const char* msg);
-```
+    ```c
+    extern void log_output(const char* msg);
+    ```
 
----
+    ---
 
-## C++ Compatibiliteit
+## C++ Compatibility
 
-Alle headers zijn compatibel met C++ via:
+    All headers are C++ compatible via:
 
-```c
+    ```c
 #ifdef __cplusplus
-extern "C" {
+    extern "C" {
 #endif
-
-// functie prototypes
-
+    // function prototypes
 #ifdef __cplusplus
-}
+    }
 #endif
-```
+    ```
+
+    ---
+
+## License
+
+    This project is licensed under the MIT License — see [LICENSE](LICENSE) for details. Feel free to fork and use it in your own projects.
+
+## Development Notes
+This library was designed and implemented by me, with AI assistance used for boilerplate code, documentation, and testing.
+
+## Contributing
+
+This is a personal portfolio project. I'm not actively reviewing or merging pull requests.
+
+If you'd like to make changes, extend functionality, or use this code as a base for your own project, please **fork the repository** — that's exactly what the MIT license is for.
+
+Bug reports via Issues are welcome for visibility, but there's no guarantee of a fix or response.

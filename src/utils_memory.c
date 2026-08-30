@@ -147,7 +147,7 @@ size_t str_append(char *dst, size_t dst_size, const char *src)
 
 
 /* =========================
- * Integer ↔ string helpers
+ * Integer <-> string helpers
  * ========================= */
 
 bool u32_to_str(uint32_t value, char *buf, size_t buf_size)

@@ -105,7 +105,7 @@ TEST_CASE("str_append truncates safely")
 }
 
 /* =========================
- * Integer ↔ string helpers
+ * Integer <-> string helpers
  * ========================= */
 
 TEST_CASE("u32_to_str converts correctly")
