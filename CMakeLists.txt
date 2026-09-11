@@ -27,6 +27,14 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
+# Always enable coverage
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(--coverage -O0 -g)
+    add_link_options(--coverage)
+else()
+    message(FATAL_ERROR "Coverage requires GCC or Clang")
+endif()
+
 # Library
 add_library(matti_utils STATIC
     src/utils_math.c
@@ -126,3 +134,36 @@ catch_discover_tests(test_utils_log_debug)
 catch_discover_tests(test_utils_log_release)
 catch_discover_tests(test_utils_log_disabled)
 
+# coverage
+find_program(GCOVR_EXECUTABLE gcovr REQUIRED)
+
+set(COVERAGE_DIR "${CMAKE_BINARY_DIR}/coverage")
+
+add_custom_target(coverage
+    COMMAND ${CMAKE_COMMAND} -E remove_directory
+            "${COVERAGE_DIR}"
+
+    COMMAND ${CMAKE_COMMAND} -E make_directory
+            "${COVERAGE_DIR}"
+
+    COMMAND ${CMAKE_CTEST_COMMAND}
+            --output-on-failure
+
+    COMMAND ${GCOVR_EXECUTABLE}
+            --root "${CMAKE_SOURCE_DIR}"
+            --object-directory "${CMAKE_BINARY_DIR}"
+            --filter "${CMAKE_SOURCE_DIR}/src/"
+            --exclude "${CMAKE_SOURCE_DIR}/tests/"
+            --html-details "${COVERAGE_DIR}/index.html"
+
+    DEPENDS
+        test_matti_utils
+        test_utils_log_debug
+        test_utils_log_release
+        test_utils_log_disabled
+
+    WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
+
+    COMMENT "Running tests and generating a fresh HTML coverage report"
+    VERBATIM
+)

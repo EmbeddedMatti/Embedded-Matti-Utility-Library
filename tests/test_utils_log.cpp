@@ -35,7 +35,7 @@ TEST_CASE("log_init registers output function")
     clear_log_buffer();
     log_init(test_log_output);
 
-    LOG_INFO("Test message");
+    LOG_ERROR("Test message");
 
 #if LOG_ENABLE
     REQUIRE_FALSE(log_buffer.empty());
@@ -95,10 +95,17 @@ TEST_CASE("Multiple log calls are written in order (if enabled)")
     LOG_WARN("B");
     LOG_ERROR("C");
 
-#if LOG_ENABLE
+#if LOG_ENABLE && (LOG_LEVEL >= LOG_LEVEL_INFO)
+    // debug-config: all three present, in order
     REQUIRE(log_buffer.find("A") < log_buffer.find("B"));
     REQUIRE(log_buffer.find("B") < log_buffer.find("C"));
+#elif LOG_ENABLE && (LOG_LEVEL >= LOG_LEVEL_ERROR)
+    // release-config: only error exists
+    REQUIRE(log_buffer.find("A") == std::string::npos);
+    REQUIRE(log_buffer.find("B") == std::string::npos);
+    REQUIRE(log_buffer.find("C") != std::string::npos);
 #else
+    // disabled-config: do nothing
     REQUIRE(log_buffer.empty());
 #endif
 }
